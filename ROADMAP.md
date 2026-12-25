@@ -7,7 +7,7 @@ Each milestone should leave something that can be demonstrated on its own. The r
 
 | Milestone | Status | Commitment |
 |---|---|---|
-| M0 Foundation | In progress | Committed |
+| M0 Foundation | Done | Committed |
 | M1 Investigation agent | Planned | Target |
 | M2 Evaluation core | Planned | Target |
 | M3 Experiments and model comparison | Planned | Provisional |
@@ -19,7 +19,7 @@ Each milestone should leave something that can be demonstrated on its own. The r
 
 - [x] Architecture, test strategy, security model and first decision records
 - [x] Python package, linting, type checks and tests
-- [ ] CI passing on GitHub
+- [x] CI passing on GitHub
 
 ## M1: Investigation agent
 
