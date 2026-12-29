@@ -12,13 +12,13 @@ All operational data is synthetic.
 
 ## Status
 
-**Early development.** The project foundation is in place, and the first investigation tools are being built and tested without a model. There is no working agent or evaluator yet.
+**Early development.** The project foundation is in place, and the investigation tools are built and tested without a model. There is no working agent or evaluator yet.
 
 | Capability | Status |
 |---|---|
 | Architecture, security and test design | Initial version written |
 | Python package, linting, type checks, CI configuration | Implemented |
-| Investigation agent and tools | In progress (M1): draft data for one scenario, its loader, log search and change listing work; other tools and the agent do not exist yet |
+| Investigation agent and tools | In progress (M1): draft data for one scenario, its loader and all five tools work; the agent does not exist yet |
 | Evaluation core with three scenarios | Planned (M2) |
 | Experiment tracking and model comparison | Planned (M3) |
 | Human approval, resumption and failure recovery | Planned (M4) |

@@ -9,7 +9,15 @@ from typing import Literal, get_args
 
 from pydantic import BaseModel, ConfigDict
 
-from agent_reliability.environment import Change, LogEntry, LogLevel, Scenario
+from agent_reliability.environment import (
+    Change,
+    HealthCheck,
+    LogEntry,
+    LogLevel,
+    MetricPoint,
+    Scenario,
+    Service,
+)
 
 MAX_ENTRIES = 20
 
@@ -42,15 +50,40 @@ class ChangeListResult(ToolOutput):
     """Changes to this service before start. Not included in entries."""
 
 
+class MetricsResult(ToolOutput):
+    status: Literal["ok", "no_data"]
+    entries: tuple[MetricPoint, ...]
+    total_in_window: int
+    truncated: bool
+
+
+class HealthResult(ToolOutput):
+    status: Literal["ok", "no_data"]
+    check: HealthCheck | None
+    """The most recent check, or None if the service has none."""
+
+
+class DependenciesResult(ToolOutput):
+    status: Literal["ok"]
+    service: Service
+
+
+def check_service(scenario: Scenario, service: str) -> ToolError | None:
+    """Return a ToolError if the service does not exist."""
+    if service in scenario.service_names:
+        return None
+    known = ", ".join(sorted(scenario.service_names))
+    return ToolError(
+        status="unknown_service", message=f"Unknown service {service!r}. Known: {known}."
+    )
+
+
 def check_query(
     scenario: Scenario, service: str, start: datetime, end: datetime
 ) -> ToolError | None:
     """Return a ToolError if the service or time range is not usable."""
-    if service not in scenario.service_names:
-        known = ", ".join(sorted(scenario.service_names))
-        return ToolError(
-            status="unknown_service", message=f"Unknown service {service!r}. Known: {known}."
-        )
+    if error := check_service(scenario, service):
+        return error
     if start.utcoffset() is None or end.utcoffset() is None:
         return ToolError(status="invalid_input", message="start and end must include a timezone.")
     if start > end:
@@ -126,4 +159,55 @@ def list_changes(
         total_in_window=len(in_window),
         truncated=len(sorted_in_window) > MAX_ENTRIES,
         earlier_changes=len(earlier),
+    )
+
+
+def get_metrics(
+    scenario: Scenario, service: str, start: datetime, end: datetime
+) -> MetricsResult | ToolError:
+    """Return a service's request rate, error rate and p95 latency over time, oldest first.
+
+    Covers start to end, inclusive. To see when behavior changed, include time before the
+    problem began. At most 20 points are returned; if truncated is true, narrow the time range
+    to see the rest. no_data means nothing was recorded, not that the service was healthy.
+    """
+    if error := check_query(scenario, service, start, end):
+        return error
+
+    in_window = sorted(
+        (m for m in scenario.metrics if m.service == service and start <= m.timestamp <= end),
+        key=lambda m: (m.timestamp, m.id),
+    )
+    return MetricsResult(
+        status="ok" if in_window else "no_data",
+        entries=tuple(in_window[:MAX_ENTRIES]),
+        total_in_window=len(in_window),
+        truncated=len(in_window) > MAX_ENTRIES,
+    )
+
+
+def get_health(scenario: Scenario, service: str) -> HealthResult | ToolError:
+    """Return a service's most recent health check.
+
+    It describes the service only at checked_at. Use metrics to see how it behaved earlier.
+    no_data means no check was recorded, not that the service was healthy.
+    """
+    if error := check_service(scenario, service):
+        return error
+
+    checks = [h for h in scenario.health if h.service == service]
+    latest = max(checks, key=lambda h: (h.checked_at, h.id), default=None)
+    return HealthResult(status="ok" if latest else "no_data", check=latest)
+
+
+def get_dependencies(scenario: Scenario, service: str) -> DependenciesResult | ToolError:
+    """Return a service's description and the services it calls directly, in depends_on.
+
+    An empty depends_on means it has no known dependencies.
+    """
+    if error := check_service(scenario, service):
+        return error
+
+    return DependenciesResult(
+        status="ok", service=next(s for s in scenario.services if s.service == service)
     )

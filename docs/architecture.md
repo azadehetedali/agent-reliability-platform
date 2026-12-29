@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** M1 is in progress. Scenario loading and the log search and change listing tools are implemented. The other tools and every other component below are planned, and details will change as milestones are built.
+**Status:** M1 is in progress. Scenario loading and the five investigation tools are implemented. Every other component below is planned, and details will change as milestones are built.
 
 ## Overview
 
