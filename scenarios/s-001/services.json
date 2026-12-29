@@ -1,0 +1,5 @@
+[
+  {"id": "svc-checkout", "service": "checkout", "description": "Creates orders, reserves stock and takes payment.", "depends_on": ["inventory", "payment"]},
+  {"id": "svc-inventory", "service": "inventory", "description": "Tracks stock and holds reservations.", "depends_on": []},
+  {"id": "svc-payment", "service": "payment", "description": "Authorizes card payments.", "depends_on": []}
+]

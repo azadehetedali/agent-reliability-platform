@@ -1,0 +1,6 @@
+{
+  "id": "s-001",
+  "request": "Checkout errors increased after the latest deployment. Investigate the likely root cause, provide supporting evidence and recommend remediation.",
+  "window_start": "2026-11-18T13:30:00Z",
+  "window_end": "2026-11-18T14:30:00Z"
+}

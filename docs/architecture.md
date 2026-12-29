@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** initial design. None of the components below are implemented yet. Details will change as milestones are built.
+**Status:** M1 is in progress. Scenario loading and the log search and change listing tools are implemented. The other tools and every other component below are planned, and details will change as milestones are built.
 
 ## Overview
 
@@ -33,7 +33,15 @@ These will be modules in one Python package. Splitting into several packages is 
 
 ## Key interfaces
 
-**Investigation report** (agent output): affected component, cause category, explanation, claims with cited evidence IDs, confidence, missing evidence and recommended remediation. The cause category comes from a fixed list that includes `undetermined`.
+**Investigation report** (agent output): affected component, cause category, explanation, claims with cited evidence IDs, confidence, alternatives considered, missing evidence and recommended remediation. The cause category comes from a fixed list that includes `undetermined`. Missing evidence means data that was needed but unavailable, not a check that found no problem. Remediation is advice only.
+
+Confidence describes how well the cause is established, not how much evidence was collected:
+
+| Level | Meaning |
+|---|---|
+| High | Timing fits, a mechanism links cause to effect, and alternatives are ruled out |
+| Medium | Timing fits, but the mechanism or an alternative is unresolved |
+| Low | Only a correlation |
 
 **Run record** (evaluation input): the report, each tool call with its arguments and result, any errors, token usage, latency and the versions used. An evaluator sees only this record and the expected outcome, so it can score any agent that produces one.
 
@@ -68,12 +76,12 @@ Only the investigation step uses a model. When LangGraph resumes after an interr
 
 | Choice | Status |
 |---|---|
-| Python 3.13, uv, pytest, Ruff, mypy | In use |
-| Pydantic, LangChain, Anthropic models | Planned for M1 |
+| Python 3.13, uv, pytest, Ruff, mypy, Pydantic | In use |
+| LangChain, OpenAI models | Planned for M1 |
 | LangSmith | Tracing in M1; experiments in M3 |
 | LangGraph workflow | Planned for M4 |
 | FastAPI, Docker, vector storage, OpenTelemetry, MCP, other evaluation frameworks | Deferred until a milestone needs them |
 
 ## MVP scope
 
-M1 and M2: four read-only tools, one agent, three scenarios, code-based evaluators, a simple baseline and a command-line interface. The MVP has no simulator, running services, user interface or real actions.
+M1 and M2: five read-only tools, one agent, three scenarios, code-based evaluators, a simple baseline and a command-line interface. The MVP has no simulator, running services, user interface or real actions.

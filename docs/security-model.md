@@ -1,6 +1,6 @@
 # Security model
 
-**Status:** design principles. Apart from repository and CI hygiene, these controls are planned.
+**Status:** design principles. Repository and CI hygiene are in place. Of the M1 controls, input validation and a result size limit exist for log search and change listing only. The rest are planned.
 
 ## Main assumption
 
@@ -18,7 +18,7 @@ A model can be wrong or manipulated, so its output is a request and never an aut
 
 Logs deserve particular care. In a real system, an attacker may control part of a log line and use it to plant instructions for the agent.
 
-## Planned controls
+## Controls by milestone
 
 | Control | Milestone |
 |---|---|

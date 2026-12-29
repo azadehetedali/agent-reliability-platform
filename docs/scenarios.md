@@ -1,6 +1,6 @@
 # Proposed scenarios
 
-**Status:** proposed. No scenario data exists yet. A is planned for M1, and B and C for M2.
+**Status:** draft data for A is in `scenarios/s-001` and can be loaded and validated. No agent has investigated it yet. B and C are planned for M2.
 
 This page describes answers for human readers. It must never be available to the agent.
 
