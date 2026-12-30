@@ -77,7 +77,8 @@ Only the investigation step uses a model. When LangGraph resumes after an interr
 | Choice | Status |
 |---|---|
 | Python 3.13, uv, pytest, Ruff, mypy, Pydantic | In use |
-| LangChain, OpenAI models | Planned for M1 |
+| LangChain | In use for tool wrappers (in progress); agent planned for M1 |
+| OpenAI models | Planned for M1 |
 | LangSmith | Tracing in M1; experiments in M3 |
 | LangGraph workflow | Planned for M4 |
 | FastAPI, Docker, vector storage, OpenTelemetry, MCP, other evaluation frameworks | Deferred until a milestone needs them |
