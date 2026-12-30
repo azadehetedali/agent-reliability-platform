@@ -12,13 +12,13 @@ All operational data is synthetic.
 
 ## Status
 
-**Early development.** The project foundation is in place, and the investigation tools are built and tested without a model. The agent is wired together and tested with a scripted model, but it has not yet run with a real one. There is no evaluator yet.
+**Early development.** The investigation agent runs from the command line and has diagnosed one scenario in [a single live run](docs/live-runs.md). There is no evaluator yet, so its reliability has not been measured.
 
 | Capability | Status |
 |---|---|
 | Architecture, security and test design | Initial version written |
 | Python package, linting, type checks, CI configuration | Implemented |
-| Investigation agent and tools | In progress (M1): draft data for one scenario, its loader, all five tools and a command line work; the agent is tested only with a scripted model |
+| Investigation agent and tools | Implemented (M1) for one scenario |
 | Evaluation core with three scenarios | Planned (M2) |
 | Experiment tracking and model comparison | Planned (M3) |
 | Human approval, resumption and failure recovery | Planned (M4) |
@@ -62,6 +62,7 @@ It prints each tool call with the evidence it returned, the tokens used and the 
 - [Test and evaluation strategy](docs/test-strategy.md)
 - [Security model](docs/security-model.md)
 - [Proposed scenarios](docs/scenarios.md)
+- [Live runs](docs/live-runs.md)
 - [Decision records](docs/decisions/README.md)
 
 ## License

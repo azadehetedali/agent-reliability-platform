@@ -1,6 +1,6 @@
 # Proposed scenarios
 
-**Status:** draft data for A is in `scenarios/s-001` and can be loaded and validated. No agent has investigated it yet. B and C are planned for M2.
+**Status:** data for A is in `scenarios/s-001`, and the agent has investigated it in [one live run](live-runs.md). B and C are planned for M2.
 
 This page describes answers for human readers. It must never be available to the agent.
 
