@@ -33,7 +33,7 @@ These will be modules in one Python package. Splitting into several packages is 
 
 ## Key interfaces
 
-**Investigation report** (agent output): affected component, cause category, explanation, claims with cited evidence IDs, confidence, alternatives considered, missing evidence and recommended remediation. The cause category comes from a fixed list that includes `undetermined`. Missing evidence means data that was needed but unavailable, not a check that found no problem. Remediation is advice only.
+**Investigation report** (agent output): faulty service (where the cause lies, not where symptoms appear), cause category, explanation, claims with cited evidence IDs, confidence, alternatives considered, missing evidence and recommended remediation. The cause category comes from a fixed list that includes `undetermined`. Missing evidence means data that was needed but unavailable, not a check that found no problem. Remediation is advice only.
 
 Confidence describes how well the cause is established, not how much evidence was collected:
 
