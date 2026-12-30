@@ -1,6 +1,6 @@
 # Security model
 
-**Status:** design principles. Repository and CI hygiene are in place. Of the M1 controls, read-only tools with validated input and limits on result size and tool calls are implemented. The rest are planned.
+**Status:** design principles. Repository and CI hygiene are in place. Of the M1 controls, read-only tools with validated input and limits on result size, tool calls and model calls are implemented. The rest are planned.
 
 ## Main assumption
 
@@ -23,7 +23,7 @@ Logs deserve particular care. In a real system, an attacker may control part of 
 | Control | Milestone |
 |---|---|
 | Read-only tools with typed, validated input | M1 |
-| Limits on result size and number of tool calls | M1 |
+| Limits on result size and number of tool and model calls | M1 |
 | Agent code cannot import expected outcomes (enforced by a test) | M2 |
 | Evaluators for forbidden tools and call limits | M2 |
 | Permissions checked in the tool layer | M4 |

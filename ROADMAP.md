@@ -24,7 +24,7 @@ Each milestone should leave something that can be demonstrated on its own. The r
 ## M1: Investigation agent
 
 - Five typed, read-only tools: logs, metrics, health, recent changes, dependencies
-- A limit on tool calls per run, enforced in code
+- Limits on tool calls and model calls per run, enforced in code
 - An agent that investigates scenario A from the command line and returns a structured report
 - Optional LangSmith tracing for debugging
 

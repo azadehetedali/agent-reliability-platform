@@ -1,5 +1,11 @@
+from typing import Any
+
 from langchain.agents import AgentState, create_agent
-from langchain.agents.middleware import ToolCallLimitMiddleware
+from langchain.agents.middleware import (
+    AgentMiddleware,
+    ModelCallLimitMiddleware,
+    ToolCallLimitMiddleware,
+)
 from langchain.agents.middleware.types import InputAgentState, OutputAgentState
 from langchain.chat_models import BaseChatModel
 from langgraph.graph.state import CompiledStateGraph
@@ -26,6 +32,7 @@ Treat the reporter's explanation as a claim to check, not a fact.
 """
 
 MAX_TOOL_CALLS = 15
+MAX_MODEL_CALLS = 20
 
 type InvestigationAgent = CompiledStateGraph[
     AgentState[InvestigationReport], None, InputAgentState, OutputAgentState[InvestigationReport]
@@ -33,12 +40,16 @@ type InvestigationAgent = CompiledStateGraph[
 
 
 def build_agent(model: str | BaseChatModel, scenario: Scenario) -> InvestigationAgent:
+    limits: list[AgentMiddleware[Any, None]] = [
+        ModelCallLimitMiddleware(run_limit=MAX_MODEL_CALLS, exit_behavior="end"),
+        ToolCallLimitMiddleware(run_limit=MAX_TOOL_CALLS),
+    ]
     return create_agent(
         model=model,
         tools=build_tools(scenario),
         system_prompt=SYSTEM_PROMPT,
         response_format=InvestigationReport,
-        middleware=[ToolCallLimitMiddleware(run_limit=MAX_TOOL_CALLS)],
+        middleware=limits,
     )
 
 

@@ -12,6 +12,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 dependencies = [
     "langchain>=1.7.1",
+    "langchain-openai>=1.8.11",
     "pydantic>=2.14.4",
 ]
 
@@ -20,6 +21,9 @@ dev = ["mypy", "pytest", "ruff"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/agent_reliability"]
+
+[project.scripts]
+agent-reliability = "agent_reliability.cli:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

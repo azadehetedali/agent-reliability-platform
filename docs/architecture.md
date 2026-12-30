@@ -1,6 +1,6 @@
 # Architecture
 
-**Status:** M1 is in progress. Scenario loading and the five investigation tools are implemented. The agent is wired together and tested with a scripted model, but not yet with a real one. Every other component below is planned, and details will change as milestones are built.
+**Status:** M1 is in progress. Scenario loading and the five investigation tools are implemented. The agent and its command line are tested with a scripted model, but not yet with a real one. Every other component below is planned, and details will change as milestones are built.
 
 ## Overview
 
@@ -78,7 +78,7 @@ Only the investigation step uses a model. When LangGraph resumes after an interr
 |---|---|
 | Python 3.13, uv, pytest, Ruff, mypy, Pydantic | In use |
 | LangChain | In use for the tools and agent |
-| OpenAI models | Planned for M1 |
+| OpenAI models | Supported by the command line; not yet run |
 | LangSmith | Tracing in M1; experiments in M3 |
 | LangGraph workflow | Planned for M4 |
 | FastAPI, Docker, vector storage, OpenTelemetry, MCP, other evaluation frameworks | Deferred until a milestone needs them |

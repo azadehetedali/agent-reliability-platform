@@ -3,17 +3,14 @@
 They show that the tools, prompt, report and limit are connected, not that the agent reasons well.
 """
 
-from collections.abc import Sequence
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from langchain.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
-from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
-from langchain_core.messages import BaseMessage
-from langchain_core.outputs import ChatResult
-from pydantic import Field
+from scripted_model import ScriptedModel
 
 from agent_reliability.agent import (
+    MAX_MODEL_CALLS,
     MAX_TOOL_CALLS,
     SYSTEM_PROMPT,
     build_agent,
@@ -45,21 +42,6 @@ REPORT: dict[str, Any] = {
     "missing_evidence": [],
     "remediation": "Increase the pool size.",
 }
-
-
-class ScriptedModel(GenericFakeChatModel):
-    """Replies with fixed messages and records what the agent sent it."""
-
-    tool_names: list[str] = Field(default_factory=list)
-    requests: list[list[BaseMessage]] = Field(default_factory=list)
-
-    def bind_tools(self, tools: Sequence[Any], **kwargs: Any) -> Any:
-        self.tool_names[:] = [t.name for t in tools]
-        return self
-
-    def _generate(self, messages: list[BaseMessage], *args: Any, **kwargs: Any) -> ChatResult:
-        self.requests.append(list(messages))
-        return super()._generate(messages, *args, **kwargs)
 
 
 def health_calls(count: int, prefix: str = "call") -> AIMessage:
@@ -122,6 +104,13 @@ def test_calls_over_the_limit_are_blocked_but_the_report_is_kept() -> None:
     assert blocked.tool_call_id == "extra-0"
     assert "limit exceeded" in str(blocked.content)
     assert isinstance(state["structured_response"], InvestigationReport)
+
+
+def test_model_that_never_finishes_is_stopped_without_a_report() -> None:
+    model, state = run(*(health_calls(1, f"turn-{n}") for n in range(MAX_MODEL_CALLS + 5)))
+    assert len(model.requests) == MAX_MODEL_CALLS
+    assert len(health_results(state, "success")) == MAX_TOOL_CALLS
+    assert state.get("structured_response") is None
 
 
 def test_model_can_correct_an_invalid_report_after_reaching_the_limit() -> None:

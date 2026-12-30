@@ -18,7 +18,7 @@ All operational data is synthetic.
 |---|---|
 | Architecture, security and test design | Initial version written |
 | Python package, linting, type checks, CI configuration | Implemented |
-| Investigation agent and tools | In progress (M1): draft data for one scenario, its loader and all five tools work; the agent is tested only with a scripted model |
+| Investigation agent and tools | In progress (M1): draft data for one scenario, its loader, all five tools and a command line work; the agent is tested only with a scripted model |
 | Evaluation core with three scenarios | Planned (M2) |
 | Experiment tracking and model comparison | Planned (M3) |
 | Human approval, resumption and failure recovery | Planned (M4) |
@@ -44,7 +44,17 @@ uv run ruff format --check .
 uv run mypy
 ```
 
-No API keys are needed. Tests that call real models will be marked `live` and excluded by default.
+No API keys are needed for the steps above. Tests that call real models will be marked `live` and excluded by default.
+
+### Running an investigation
+
+This calls a real model, which costs money. Copy `.env.example` to `.env`, add your OpenAI key and choose a model that supports tool calling:
+
+```bash
+uv run --env-file .env agent-reliability investigate scenarios/s-001 --model openai:MODEL
+```
+
+It prints each tool call with the evidence it returned, the tokens used and the final report. LangSmith tracing stays off unless `LANGSMITH_TRACING` is `true`.
 
 ## Documentation
 
