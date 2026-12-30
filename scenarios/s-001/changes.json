@@ -1,0 +1,7 @@
+[
+  {"id": "chg-101", "timestamp": "2026-11-18T09:15:00Z", "service": "inventory", "kind": "deployment", "summary": "Deploy inventory 2.8.1", "version_from": "2.8.0", "version_to": "2.8.1"},
+  {"id": "chg-102", "timestamp": "2026-11-18T13:20:00Z", "service": "payment", "kind": "configuration", "summary": "Update logging settings", "key": "LOG_LEVEL", "value_from": "INFO", "value_to": "WARN"},
+  {"id": "chg-103", "timestamp": "2026-11-18T14:02:00Z", "service": "checkout", "kind": "deployment", "summary": "Deploy checkout 4.12.0", "version_from": "4.11.3", "version_to": "4.12.0"},
+  {"id": "chg-104", "timestamp": "2026-11-18T14:02:00Z", "service": "checkout", "kind": "configuration", "summary": "Update settings for checkout 4.12.0", "key": "STOCK_HOLD_TTL", "value_from": "900", "value_to": "15m"},
+  {"id": "chg-105", "timestamp": "2026-11-18T14:02:00Z", "service": "checkout", "kind": "configuration", "summary": "Update settings for checkout 4.12.0", "key": "RECEIPT_TEMPLATE", "value_from": "v2", "value_to": "v3"}
+]

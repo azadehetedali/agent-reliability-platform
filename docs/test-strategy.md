@@ -1,6 +1,6 @@
 # Test and evaluation strategy
 
-**Status:** strategy only. Linting, type checks and a package smoke test exist today. Everything else is planned.
+**Status:** linting, type checks and deterministic tests for scenario loading, the investigation tools, the agent's wiring and the command line exist today. Live tests and all evaluations are planned.
 
 ## Tests and evaluations answer different questions
 

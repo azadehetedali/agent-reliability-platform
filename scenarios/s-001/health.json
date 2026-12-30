@@ -1,0 +1,5 @@
+[
+  {"id": "hlt-checkout", "service": "checkout", "checked_at": "2026-11-18T14:30:00Z", "status": "degraded", "detail": "Error rate above 5% threshold"},
+  {"id": "hlt-inventory", "service": "inventory", "checked_at": "2026-11-18T14:30:00Z", "status": "healthy", "detail": "All checks passing"},
+  {"id": "hlt-payment", "service": "payment", "checked_at": "2026-11-18T14:30:00Z", "status": "healthy", "detail": "All checks passing"}
+]

@@ -8,7 +8,7 @@ Each milestone should leave something that can be demonstrated on its own. The r
 | Milestone | Status | Commitment |
 |---|---|---|
 | M0 Foundation | Done | Committed |
-| M1 Investigation agent | Planned | Target |
+| M1 Investigation agent | Done | Target |
 | M2 Evaluation core | Planned | Target |
 | M3 Experiments and model comparison | Planned | Provisional |
 | M4 Resumable workflow, approval and recovery | Planned | Provisional |
@@ -23,9 +23,10 @@ Each milestone should leave something that can be demonstrated on its own. The r
 
 ## M1: Investigation agent
 
-- Four typed, read-only tools: logs, service metrics and health, recent changes, dependencies
-- An agent that investigates scenario A from the command line and returns a structured report
-- Optional LangSmith tracing for debugging
+- [x] Five typed, read-only tools: logs, metrics, health, recent changes, dependencies
+- [x] Limits on tool calls and model calls per run, enforced in code
+- [x] An agent that investigates scenario A from the command line and returns a structured report
+- [x] Optional LangSmith tracing for debugging
 
 **Done when** the tools are fully tested without a model, a live run produces a valid report with a trace that can be inspected, and everything also works with tracing off.
 

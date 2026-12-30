@@ -1,6 +1,6 @@
 # 0003: Start with `create_agent`, then add a workflow around it
 
-**Status:** Accepted, 2026-12-25. Not yet implemented.
+**Status:** Accepted, 2026-12-25. The `create_agent` part is implemented; the workflow is planned for M4.
 
 ## Context
 

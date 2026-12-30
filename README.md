@@ -12,13 +12,13 @@ All operational data is synthetic.
 
 ## Status
 
-**Early development.** The repository currently contains the project foundation: design documents, tooling and CI configuration. There is no working agent or evaluator yet.
+**Early development.** The investigation agent runs from the command line and has diagnosed one scenario in [a single live run](docs/live-runs.md). There is no evaluator yet, so its reliability has not been measured.
 
 | Capability | Status |
 |---|---|
 | Architecture, security and test design | Initial version written |
 | Python package, linting, type checks, CI configuration | Implemented |
-| Investigation agent and tools | Planned (M1) |
+| Investigation agent and tools | Implemented (M1) for one scenario |
 | Evaluation core with three scenarios | Planned (M2) |
 | Experiment tracking and model comparison | Planned (M3) |
 | Human approval, resumption and failure recovery | Planned (M4) |
@@ -44,7 +44,17 @@ uv run ruff format --check .
 uv run mypy
 ```
 
-No API keys are needed. Tests that call real models will be marked `live` and excluded by default.
+No API keys are needed for the steps above. Tests that call real models will be marked `live` and excluded by default.
+
+### Running an investigation
+
+This calls a real model, which costs money. Copy `.env.example` to `.env`, add your OpenAI key and choose a model that supports tool calling:
+
+```bash
+uv run --env-file .env agent-reliability investigate scenarios/s-001 --model openai:MODEL
+```
+
+It prints each tool call with the evidence it returned, the tokens used and the final report. LangSmith tracing stays off unless `LANGSMITH_TRACING` is `true`.
 
 ## Documentation
 
@@ -52,6 +62,7 @@ No API keys are needed. Tests that call real models will be marked `live` and ex
 - [Test and evaluation strategy](docs/test-strategy.md)
 - [Security model](docs/security-model.md)
 - [Proposed scenarios](docs/scenarios.md)
+- [Live runs](docs/live-runs.md)
 - [Decision records](docs/decisions/README.md)
 
 ## License
