@@ -1,6 +1,6 @@
 # Security model
 
-**Status:** design principles. Repository and CI hygiene are in place. Of the M1 controls, read-only tools with validated input and limits on result size are implemented. The rest are planned.
+**Status:** design principles. Repository and CI hygiene are in place. Of the M1 controls, read-only tools with validated input and limits on result size and tool calls are implemented. The rest are planned.
 
 ## Main assumption
 

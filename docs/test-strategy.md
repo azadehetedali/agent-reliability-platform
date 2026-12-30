@@ -1,6 +1,6 @@
 # Test and evaluation strategy
 
-**Status:** linting, type checks and deterministic tests for scenario loading and the investigation tools exist today. Live tests and all evaluations are planned.
+**Status:** linting, type checks and deterministic tests for scenario loading, the investigation tools and the agent's wiring exist today. Live tests and all evaluations are planned.
 
 ## Tests and evaluations answer different questions
 
